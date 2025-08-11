@@ -317,7 +317,7 @@ def diamond_iteration_of_first_X_nodes(G, S, X, alpha):
         info = {}
 
         pmin = 10
-        next_node = 'nix'
+        next_node = None
         reduced_not_in_cluster = reduce_not_in_cluster_nodes(all_degrees,
                                                              neighbors, G,
                                                              not_in_cluster,
@@ -343,6 +343,10 @@ def diamond_iteration_of_first_X_nodes(G, S, X, alpha):
         # ---------------------------------------------------------------------
         # Adding node with smallest p-value to the list of aaglomerated nodes
         # ---------------------------------------------------------------------
+        if next_node is None:
+            print("DIAMOnD(): no more nodes to add, stopping the algorithm")
+            break
+
         added_nodes.append((next_node,
                             info[next_node][0],
                             info[next_node][1],
